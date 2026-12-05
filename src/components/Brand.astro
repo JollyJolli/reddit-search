@@ -1,0 +1,8 @@
+---
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<a href="/" class="brand" aria-label="Reddit Search home">
+  <img src="/favicon.svg" alt="" width="38" height="38" />
+  <span>Reddit Search{!compact && <small>by Formen</small>}</span>
+</a>

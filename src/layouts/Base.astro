@@ -1,0 +1,65 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+import { site } from '../config/site';
+interface Props { title: string; description: string; path?: string; noindex?: boolean; schema?: object }
+const { title, description, path = Astro.url.pathname, noindex = false, schema } = Astro.props;
+const canonical = new URL(path, site.origin).toString();
+const image = new URL('/images/social-card.png', site.origin).toString();
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#171715" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Reddit Search by Formen" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content="Reddit Search by Formen — real conversations, better answers" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <script is:inline>
+      try { document.documentElement.dataset.theme = localStorage.getItem('rs-theme') === 'light' ? 'light' : 'dark'; } catch {}
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-motion');
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>
+      const root = document.documentElement;
+      const themeButton = document.querySelector<HTMLButtonElement>('.theme-toggle');
+      const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const nav = document.querySelector<HTMLElement>('.primary-nav');
+      function syncTheme() { themeButton?.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); }
+      syncTheme();
+      themeButton?.addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('rs-theme', root.dataset.theme); } catch {} syncTheme(); });
+      menuButton?.addEventListener('click', () => { const open = menuButton.getAttribute('aria-expanded') !== 'true'; menuButton.setAttribute('aria-expanded', String(open)); menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); nav?.classList.toggle('is-open', open); });
+      nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { nav.classList.remove('is-open'); menuButton?.setAttribute('aria-expanded', 'false'); menuButton?.setAttribute('aria-label', 'Open menu'); }));
+      document.addEventListener('keydown', (event) => { if (event.key === 'Escape') { nav?.classList.remove('is-open'); menuButton?.setAttribute('aria-expanded', 'false'); menuButton?.setAttribute('aria-label', 'Open menu'); } });
+      document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => button.addEventListener('click', async () => { const value = button.dataset.copy; if (!value) return; try { await navigator.clipboard.writeText(value); const original = button.innerHTML; button.textContent = 'Copied'; button.setAttribute('aria-label', 'Prompt copied'); window.setTimeout(() => { button.innerHTML = original; button.setAttribute('aria-label', 'Copy prompt'); }, 1800); } catch { button.textContent = 'Copy unavailable'; } }));
+      if (root.classList.contains('js-motion') && 'IntersectionObserver' in window) {
+        const targets = document.querySelectorAll<HTMLElement>('.section-head, .feature, .process-step, .prompt-row, .faq-wrap > div:first-child, .faq-list, .closing-inner, .page-hero, .content-section');
+        targets.forEach((element, index) => { element.classList.add('reveal'); element.style.setProperty('--reveal-delay', `${Math.min(index % 3, 2) * 90}ms`); });
+        const observer = new IntersectionObserver((entries) => { entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } }); }, { threshold: 0.08, rootMargin: '0px 0px -35px 0px' });
+        targets.forEach((element) => observer.observe(element));
+      }
+    </script>
+  </body>
+</html>

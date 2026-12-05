@@ -1,0 +1,11 @@
+---
+const items = [
+  ['Is Reddit Search free?', 'Yes. Reddit Search is free forever. You use it within ChatGPT, subject to any limits or terms of your ChatGPT access.'],
+  ['Do I need a Reddit account?', 'No. The plugin investigates publicly accessible Reddit discussions using the web capabilities available in ChatGPT.'],
+  ['Can it search every post and comment?', 'No. Results depend on what is public, indexed, reachable, and available to ChatGPT’s web tools at the time of research. Deleted, private, restricted, or inaccessible content may be missed.'],
+  ['Does it use the Reddit API?', 'No. Reddit Search is a skills-based ChatGPT plugin. It does not have direct Reddit API access.'],
+  ['Can I ask in another language?', 'Yes. You can ask for multilingual research or a translated summary. Source availability and translation quality can vary.'],
+  ['How are sources checked?', 'Answers link to original discussions when available. For factual claims, the plugin can compare community experiences with authoritative external sources where appropriate.'],
+];
+---
+<div class="faq-list">{items.map(([question, answer]) => <details><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div>

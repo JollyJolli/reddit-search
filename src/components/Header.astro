@@ -1,0 +1,18 @@
+---
+import Brand from './Brand.astro';
+import { navigation, site } from '../config/site';
+import { Moon, Sun, ArrowUpRight, Menu, X } from '@lucide/astro';
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <Brand />
+    <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+      {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button theme-toggle" type="button" aria-label="Switch to light mode" title="Switch color theme"><Sun class="sun-icon" size={19} /><Moon class="moon-icon" size={19} /></button>
+      {site.installUrl ? <a class="button button-small button-accent header-cta" href={site.installUrl} target="_blank" rel="noopener noreferrer">Get the plugin <ArrowUpRight size={16} /></a> : <span class="release-pill header-cta">Coming soon</span>}
+      <button class="icon-button menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false"><Menu class="menu-icon" size={22} /><X class="close-icon" size={22} /></button>
+    </div>
+  </div>
+</header>
