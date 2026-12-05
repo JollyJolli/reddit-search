@@ -37,12 +37,11 @@ No DNS records have been changed and nothing has been deployed by this repositor
 
 ## Configure the public plugin listing
 
-Edit **one file**, `src/config/site.ts`, and set `installUrl` to the verified public ChatGPT listing URL after release. Until then, the homepage displays **Coming soon to ChatGPT**, and support explains that installation is unavailable. Also add a verified `contactEmail` and/or `bugReportUrl` in the same file before publication. Do not invent these values.
+Edit **one file**, `src/config/site.ts`, and set `installUrl` to the verified public ChatGPT listing URL after release. Until then, the homepage displays **Coming soon to ChatGPT**, and support explains that installation is unavailable. The official support address is configured in the same file.
 
 ## Publication checklist
 
 - [ ] Confirm the plugin is publicly released and set the verified `installUrl`.
-- [ ] Supply and verify a developer contact email and/or public bug-reporting URL. Add it to `src/config/site.ts`.
 - [ ] Have the developer review and approve the privacy and terms drafts. Confirm the operator's legal identity, any required address or jurisdiction, effective dates, rights holder, applicable privacy obligations, and actual hosting/analytics settings. The drafts are marked `noindex` until approved.
 - [ ] Decide whether to remove the draft notices and `noindex` from `/privacy/` and `/terms/` after approval.
 - [ ] Confirm the exact Vercel DNS records shown in the project dashboard before editing Cloudflare.

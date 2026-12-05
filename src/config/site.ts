@@ -4,9 +4,7 @@ export const site = {
   origin: 'https://rs.formen.cc',
   // Add the verified public listing URL only after the plugin is approved.
   installUrl: '',
-  // Add a verified public contact address or issue tracker URL before publication.
-  contactEmail: '',
-  bugReportUrl: '',
+  contactEmail: 'formen.a01@gmail.com',
 } as const;
 
 export const navigation = [
